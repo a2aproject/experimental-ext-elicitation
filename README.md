@@ -10,7 +10,7 @@ During a task, an agent may need to ask the user for confirmation or structured 
 
 The Elicitation extension standardizes task-scoped, stateful human-in-the-loop requests over A2A:
 
-- **Parallel & non-blocking elicitations:** Raise multiple independent elicitations in the same task, either blocking (`ELICITATION_STATE_BLOCKED`, transitioning the task to `TASK_STATE_INPUT_REQUIRED`) or non-blocking (`ELICITATION_STATE_WAITING`, keeping the task in `TASK_STATE_WORKING`).
+- **Parallel & non-blocking elicitations:** Raise multiple independent elicitations in the same task, marked as blocking (`ELICITATION_STATE_BLOCKED`) or non-blocking (`ELICITATION_STATE_WAITING`), while leaving the agent in control of the overall task state (`TASK_STATE_WORKING` vs `TASK_STATE_INPUT_REQUIRED`).
 - **Durable task state:** Expose the full set of open and resolved elicitations on `Task.metadata` for `GetTask` callers, with per-event deltas on `TaskStatus.message.metadata`.
 - **Agent Card schemas:** Advertise JSON Schemas for elicitation payloads, client replies, and canonical server-composed resolutions in `AgentExtension.params`.
 - **Client- and server-side resolution:** Record canonical outcomes for both user replies (linked via `resolution.messageId`) and server-side closures such as timeouts, cancellations, or policy auto-resolutions.
