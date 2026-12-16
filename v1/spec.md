@@ -51,7 +51,7 @@ Extension-aware clients SHOULD activate the extension by including `EXT_URI` in 
 | Parameter | Direction | Description |
 | :--- | :--- | :--- |
 | `elicitationSchema` | Server → Client | JSON Schema for `Elicitation.data` when the agent raises an elicitation. |
-| `replySchema` | Client → Server | JSON Schema for the `DataPart` sent by the client in `SendMessage`, `SendStreamingMessage`, or `SendLiveMessage` when answering an elicitation. MAY be laxer than `resolutionSchema`, or omitted if the agent accepts free-form text replies. |
+| `replySchema` | Client → Server | JSON Schema for `Part.data` sent by the client in `SendMessage`, `SendStreamingMessage`, or `SendLiveMessage` when answering an elicitation. MAY be laxer than `resolutionSchema`, or omitted if the agent accepts free-form text replies. |
 | `resolutionSchema` | Server → Client | JSON Schema for `Elicitation.resolution.data`. Describes the canonical resolution payload composed by the server (covering both client-triggered and server-side outcomes). |
 
 `resolutionSchema` does not need to be a superset of `replySchema`. An agent MAY advertise a
@@ -362,7 +362,7 @@ A client calling `GetTask` while `e1` is pending receives the full snapshot in `
 ### 8.4 Resolving via Client Reply
 
 The user approves the action, and the client sends `SendStreamingMessage` (or `SendMessage` /
-`SendLiveMessage`) referencing `elicitationIds: ["e1"]` with a `DataPart` conforming to
+`SendLiveMessage`) referencing `elicitationIds: ["e1"]` with a `Part` whose `data` conforms to
 `replySchema`:
 
 ```json
